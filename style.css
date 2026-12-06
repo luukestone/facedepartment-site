@@ -129,3 +129,18 @@ a:focus-visible, .btn:focus-visible, summary:focus-visible { outline: 3px solid 
 .foot nav { display: flex; flex-wrap: wrap; gap: 6px 20px; }
 .foot a { color: var(--white); }
 .home .foot { margin-top: 0; }
+
+/* ---------- shipping strip, pay line, pinned buy bar (UXKIN review 2026-12-05) ---------- */
+.strip { background: var(--black); color: var(--white); font-size: 13px; line-height: 1.4; }
+.strip .wrap { padding-top: 7px; padding-bottom: 7px; text-align: center; }
+.pay { flex-basis: 100%; margin: 0; font-size: 14px; color: var(--grey); }
+.stickybuy { position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--black); color: var(--white);
+  border-top: 4px solid var(--orange); }
+.stickybuy[hidden] { display: none; }
+.stickybuy .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 10px; padding-bottom: 10px; }
+.stickybuy p { margin: 0; font-weight: 700; font-size: 15px; line-height: 1.25; }
+.sb-price { font-stretch: 62%; font-weight: 900; font-size: 28px; margin-right: 6px; vertical-align: -3px; }
+.sb-small { font-weight: 400; font-size: 13px; color: var(--soft); }
+.stickybuy .btn { background: var(--orange); border-color: var(--orange); color: var(--black); padding: 14px 30px; }
+.stickybuy .btn:focus-visible { outline-color: var(--white); }
+body.has-sticky { padding-bottom: 76px; }

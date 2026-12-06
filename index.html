@@ -12,6 +12,7 @@
 </head>
 <body class="home">
 <a class="skip" href="#main">Skip to content</a>
+<div class="strip"><div class="wrap">Free US shipping. Made to order, ships in about 2 business days. Unopened? 30-day returns.</div></div>
 <header class="top"><div class="wrap">
   <a class="brand" href="index.html"><svg viewBox="0 0 150 150" aria-hidden="true"><rect x="5" y="5" width="140" height="140" fill="none" stroke="currentColor" stroke-width="10"/><text x="75" y="104" text-anchor="middle" fill="currentColor" style="font-family:Archivo,sans-serif;font-stretch:62%;font-weight:900;font-size:92px">FD</text><rect x="28" y="114" width="94" height="10" fill="#FF5A1F"/></svg><span>FACE DEPARTMENT™</span></a>
   <nav class="nav" aria-label="Main">
@@ -31,7 +32,8 @@
       <div class="buy">
         <div class="price">$34</div>
         <div class="ship">50 ml / 1.69 fl oz<br>Free US shipping</div>
-        <a class="btn" href="https://buy.stripe.com/5kQaEQ7dg68S1BggvH83C00">Buy FACE MOISTURE, $34</a>
+        <a class="btn" id="buy-top" href="https://buy.stripe.com/5kQaEQ7dg68S1BggvH83C00">Buy FACE MOISTURE, $34</a>
+        <p class="pay">Secure checkout by Stripe. Card, Apple Pay and more.</p>
       </div>
       <p class="note">*Estimate at 1 pump a day. Actual time varies with use. <a href="#how-long">How we worked it out</a>.</p>
     </div>
@@ -99,6 +101,25 @@
     </table>
   </div>
 </section>
+
+<div class="stickybuy" id="stickybuy" hidden>
+  <div class="wrap">
+    <p><span class="sb-price">$34</span> FACE MOISTURE<br><span class="sb-small">Free US shipping</span></p>
+    <a class="btn" href="https://buy.stripe.com/5kQaEQ7dg68S1BggvH83C00">Buy</a>
+  </div>
+</div>
+<script>
+/* Pinned buy bar: shows once the main Buy button has scrolled out of view. No tracking. */
+(function () {
+  var top = document.getElementById("buy-top"), bar = document.getElementById("stickybuy");
+  if (!top || !bar || !("IntersectionObserver" in window)) return;
+  new IntersectionObserver(function (e) {
+    var gone = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+    bar.hidden = !gone;
+    document.body.classList.toggle("has-sticky", gone);
+  }).observe(top);
+})();
+</script>
 </main>
 <footer class="foot"><div class="wrap">
   <span>FACE DEPARTMENT™. Distributed by POD Skincare Lab Inc, Lewes, DE 19958, USA.</span>
