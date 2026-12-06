@@ -119,6 +119,14 @@
     document.body.classList.toggle("has-sticky", gone);
   }).observe(top);
 })();
+/* Source tag: if this page was opened from a tagged link (?utm_source=tiktok_bio), pass that one tag on to
+   the Stripe checkout so the sale shows where it came from. Nothing is stored. */
+(function () {
+  var m = /[?&]utm_source=([a-z0-9_-]{1,40})(?:&|$)/i.exec(location.search);
+  if (!m) return;
+  var links = document.querySelectorAll('a[href^="https://buy.stripe.com/"]');
+  for (var i = 0; i < links.length; i++) links[i].href += "?utm_source=" + m[1];
+})();
 </script>
 </main>
 <footer class="foot"><div class="wrap">
