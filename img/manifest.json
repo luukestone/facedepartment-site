@@ -1,0 +1,10 @@
+{
+  "hero": {
+    "w": 815,
+    "h": 1858,
+    "src": "img/hero-611.webp",
+    "srcset": "img/hero-408.webp 408w, img/hero-611.webp 611w, img/hero-815.webp 815w",
+    "band_top": 72.55,
+    "band_h": 2.26
+  }
+}
