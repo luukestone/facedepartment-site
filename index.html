@@ -195,7 +195,8 @@
   });
   /* The turning clip plays only while it is on screen, and never for people who asked for less motion. */
   var clip = reel.querySelector("video");
-  if (!clip || calm || !("IntersectionObserver" in window)) return;
+  if (clip && calm) { clip.controls = true; return; } /* no autoplay; the visitor can press play */
+  if (!clip || !("IntersectionObserver" in window)) return;
   new IntersectionObserver(function (e) {
     if (e[0].isIntersecting) { var p = clip.play(); if (p && p.catch) p.catch(function () {}); } else clip.pause();
   }, { threshold: 0.5 }).observe(clip);
